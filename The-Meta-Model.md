@@ -1,4 +1,4 @@
-The meta model is constructed by a few classes used to describes different kind of objects, such as database objects or GUI components. Three properties is common for all classes
+The meta model is built up from a few classes used to describes different kind of objects, such as database objects or GUI components. Three properties is common for all classes
 - MetaType = Describes what kind of meta object this is.
 - MetaCode = Identifies one meta object, unique within an application
 - ParentMetaCode = Can be either ROOT if the object is on the application level or pointing to another MetaCode if the meta object is a child of anoter object.
@@ -30,4 +30,20 @@ The meta model is constructed by a few classes used to describes different kind 
 
 
 ***
+## Meta UI Item
+- Used to describe UI in applications
+- Example: Create a textbox in the Customer application
+`context.Set<MetaUIItem>().Add(new MetaUIItem() { AppMetaCode = "CUSTOMER", MetaType = "TEXTBOX", MetaCode = "TB_CUSTID", DataMetaCode = "CUSTOMERID", Title = "Customer ID", ParentMetaCode = "CUSTPNL1", RowOrder = 1, ColumnOrder = 1  });`
+
+**Valid MetaTypes**
+- PANEL
+- TEXTBOX
+- NUMBOX
+- TEXTAREA
+- COMBOBOX
+- DATEPICKER
+- CHECKBOX
+- LOOKUP
+
+Note the attribute DataMetaCode which connects the UI component to a MetaDataItem
 
