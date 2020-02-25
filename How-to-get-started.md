@@ -11,4 +11,6 @@
 ## And then what ?
 1. In visual studio, bring up the file Intwenty\Data\DBInitializer.cs. Have a look in the file and understand how the example Meta Model is set up.
 
-2. Try to create an application of your taste.
+2. Try to create an application of your taste by editing DBDBInitializer.cs or create one of your taste. Use System Administration/Validate Meta Model to ensure the model conforms to the rules
+
+3. You may also want to use System Administration/Meta Model Documentation
