@@ -28,6 +28,7 @@ The meta model is built up from a few classes used to describes different kind o
 - 2DECIMAL
 - 3DECIMAL
 
+Note: DATAVALUETABLE is used for applications with sub tables, for example in the `Order, Order Line pattern`, where the Order Line table should be defined as a sub table. There's no need to define the Order table as a DATAVALUETABLE since one main table is always created for every application.
 
 ***
 ## Meta UI Item
