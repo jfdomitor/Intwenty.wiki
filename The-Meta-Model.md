@@ -8,16 +8,18 @@ The meta model is constructed by a few classes used to describes different kind 
 - Example
 `new ApplicationDescription() { Id = 1, Description = "An app for managing customers", MetaCode = "CUSTOMER", Title "Customer", DbName = "Customer" }`
 
+***
+
 ## MetaDataItem
 - Used to describe database tables and columns used in one application
 - Example
 `new MetaDataItem() { AppMetaCode = "CUSTOMER", MetaType = "DATAVALUE", MetaCode = "CUSTOMERID", DbName = "CustomerId", ParentMetaCode = "ROOT",   DataType = "STRING", Mandatory = true }`
 
-### Valid MetaTypes
+**Valid MetaTypes** 
 - DATAVALUE
 - DATAVALUETABLE
 
-### Valid DataTypes
+**Valid DataTypes**
 - STRING
 - TEXT
 - INTEGER
@@ -25,3 +27,7 @@ The meta model is constructed by a few classes used to describes different kind 
 - 1DECIMAL
 - 2DECIMAL
 - 3DECIMAL
+
+
+***
+
