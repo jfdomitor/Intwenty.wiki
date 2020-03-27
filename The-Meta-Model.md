@@ -3,21 +3,21 @@ The meta model is built up from a few classes used to describes different kind o
 - MetaCode = Identifies one meta object, unique within an application
 - ParentMetaCode = Can be either ROOT if the object is on the application level or pointing to another MetaCode if the meta object is a child of anoter object.
 
-## ApplicationDescription
+## ApplicationItem
 - Used to describe applications
 - Example
-`new ApplicationDescription() { Id = 1, Description = "An app for managing customers", MetaCode = "CUSTOMER", Title "Customer", DbName = "Customer" }`
+`new ApplicationItem() { Id = 1, Description = "An app for managing customers", MetaCode = "CUSTOMER", Title "Customer", DbName = "Customer" }`
 
 ***
 
-## MetaDataItem
+## DatabaseItem
 - Used to describe database tables and columns used in one application
 - Example
-`new MetaDataItem() { AppMetaCode = "CUSTOMER", MetaType = "DATAVALUE", MetaCode = "CUSTOMERID", DbName = "CustomerId", ParentMetaCode = "ROOT",   DataType = "STRING", Mandatory = true }`
+`new DatabaseItem() { AppMetaCode = "CUSTOMER", MetaType = "DATAVALUE", MetaCode = "CUSTOMERID", DbName = "CustomerId", ParentMetaCode = "ROOT",   DataType = "STRING", Mandatory = true }`
 
 **Valid MetaTypes** 
-- DATAVALUE
-- DATAVALUETABLE
+- DATACOLUMN
+- DATATABLE
 
 **Valid DataTypes**
 - STRING
@@ -28,13 +28,13 @@ The meta model is built up from a few classes used to describes different kind o
 - 2DECIMAL
 - 3DECIMAL
 
-Note: DATAVALUETABLE is used for applications with sub tables, for example in the `Order, Order Line pattern`, where the Order Line table should be defined as a sub table. There's no need to define the Order table as a DATAVALUETABLE since one main table is always created for every application.
+Note: DATATABLE is used for applications with sub tables, for example in the `Order, Order Line pattern`, where the Order Line table should be defined as a sub table. There's no need to define the Order table as a DATATABLE since one main table is always created for every application.
 
 ***
-## Meta UI Item
+## UserInterfaceItem
 - Used to describe UI in applications
 - Example: Create a textbox in the Customer application
-`context.Set<MetaUIItem>().Add(new MetaUIItem() { AppMetaCode = "CUSTOMER", MetaType = "TEXTBOX", MetaCode = "TB_CUSTID", DataMetaCode = "CUSTOMERID", Title = "Customer ID", ParentMetaCode = "CUSTPNL1", RowOrder = 1, ColumnOrder = 1  });`
+`new UserInterfaceItem() { AppMetaCode = "CUSTOMER", MetaType = "TEXTBOX", MetaCode = "TB_CUSTID", DataMetaCode = "CUSTOMERID", Title = "Customer ID", ParentMetaCode = "CUSTPNL1", RowOrder = 1, ColumnOrder = 1  });`
 
 **Valid MetaTypes**
 - PANEL
@@ -45,6 +45,16 @@ Note: DATAVALUETABLE is used for applications with sub tables, for example in th
 - DATEPICKER
 - CHECKBOX
 - LOOKUP
+- EDITGRID_LOOKUP
+- EDITGRID_TEXTBOX
+- EDITGRID_CHECKBOX
+- EDITGRID_COMBOBOX
+- EDITGRID_DATEPICKER
 
 Note the attribute DataMetaCode which connects the UI component to a MetaDataItem
+
+***
+## DataViewItem
+- Used to describe dataviews used by applications.
+
 
