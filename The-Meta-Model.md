@@ -56,5 +56,12 @@ Note the attribute DataMetaCode which connects the UI component to a MetaDataIte
 ***
 ## DataViewItem
 - Used to describe dataviews used by applications.
+- Example: Create a dataview
+new DataViewItem() { MetaType = "DATAVIEW", MetaCode = "CUSTOMERVIEW", ParentMetaCode = "ROOT", SQLQuery = "select CustomerId, CustomerName from Customer order by CustomerId asc", Title = "Customers" });
 
+**Valid MetaTypes**
+- DATAVIEW
+- DATAVIEWKEYCOLUMN
+- DATAVIEWCOLUMN
+           
 
