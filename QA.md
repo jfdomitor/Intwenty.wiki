@@ -7,7 +7,7 @@ Intwenty implements asp.net core Identity, so there's no requirement to use Enti
 
 Add the following to your StartUp.cs to use Identity with Intwenty.
 
-             services.AddDefaultIdentity<SystemUser>()
-             .AddRoles<SystemRole>()
+             services.AddDefaultIdentity<IntwentyUser>()
+             .AddRoles<IntwentyRole>()
              .AddUserStore<IntwentyUserStore>()
              .AddRoleStore<IntwentyRoleStore>();
