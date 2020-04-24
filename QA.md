@@ -3,4 +3,11 @@
 Yes you can. Intwenty can be used as a helper in any part of the application. If you prefer to develop your own UI and API:s, it's possible to just use the IntwentyDataService to manage data.
 
 #### What about security in Intwenty ?
-Intwenty does not include security, which means it's open for use with any solution on the market. In the demo solution we have included asp.net core identity.
+Intwenty implements asp.net core Identity, so there's no requirement to use Entity Framework.
+
+Add the following to your StartUp.cs to use Identity with Intwenty.
+
+             services.AddDefaultIdentity<SystemUser>()
+             .AddRoles<SystemRole>()
+             .AddUserStore<IntwentyUserStore>()
+             .AddRoleStore<IntwentyRoleStore>();
