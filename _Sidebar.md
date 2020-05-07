@@ -6,3 +6,4 @@
 6. [Examples](Examples)
 7. [Q/A](QA)
 8. [Database settings](Database-settings)
+8. [Application startup](Application-startup)
