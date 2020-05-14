@@ -162,15 +162,18 @@ Gets  the first record of data based on the DataView defined by args.DataViewMet
 
 ***
 
-### void LogError(string message, int applicationid=0, string appmetacode="NONE", string username="");
+### void LogError(string message);
+Log a message to the sysdata_EventLog table.
 
 ***
 
-### void LogWarning(string message, int applicationid = 0, string appmetacode = "NONE", string username = "");
+### void LogWarning(string message);
+Log a message to the sysdata_EventLog table.
 
 ***
 
-### void LogInfo(string message, int applicationid = 0, string appmetacode = "NONE", string username = "");
+### void LogInfo(string message);
+Log a message to the sysdata_EventLog table.
 
 ***
 
