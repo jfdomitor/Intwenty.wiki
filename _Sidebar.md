@@ -6,4 +6,6 @@
 6. [Examples](Examples)
 7. [Q/A](QA)
 8. [Database settings](Database-settings)
-8. [Application startup](Application-startup)
+9. [Application startup](Application-startup)
+10. [The Intwenty DataService](The-Intwenty-DataService)
+11. [The Intwenty Modelervice](The-Intwenty-ModelService)
