@@ -1,6 +1,6 @@
  # The Intwenty DataService
 
-The Intwenty.DataService is one of the core somponents of Intwenty. It handles all data I/O for Intwenty Applications. By using the service it's guaranteed that your application can be persisted / retrieved the same way regardless of your database choice.
+The Intwenty.DataService is one of the core somponents of Intwenty. It handles all data I/O for Intwenty Applications. By using the service it's guaranteed that your application can be persisted / retrieved the same way regardless of which supported database you're using.
 
 The Intwenty.DataService implements IIntwentyDataService and you use it by injecting it into the class / controller where you need it.
 
@@ -32,38 +32,43 @@ Creates JSON for a new application, if default values is defined they are set.
 
 ***
 
-public interface IIntwentyDataService
-    {
-        /// <summary>
-        /// Creates a new application JSON Document including defaultvalues.
-        /// </summary>
-        /// <returns>An OperationResult including a json object</returns>
-        OperationResult CreateNew(ClientStateInfo state);
+### OperationResult Save(ClientStateInfo state);
+Saves a new or existing Intwenty Application. If state.Id is 0 a new application will be saved otherwise it will be updated. If the operation is carried out with success, a new Id is returned if the application was new. If versioning is enabled for the application a new version id is also returned. (If versioning is not enabled version 1 is always returned)
 
-        /// <summary>
-        /// Saves application data
-        /// </summary>
-        /// <returns>An OperationResult including Id and Version for the saved application</returns>
-        OperationResult Save(ClientStateInfo state);
 
-        /// <summary>
-        /// Deletes all application data (maintable and subtables) by id.
-        /// If the application uses versioning, all versions are deleted.
-        /// </summary>
-        /// <returns>An OperationResult including Id and Version for the deleted application</returns>
-        OperationResult DeleteById(ClientStateInfo state);
+***
 
-        /// <summary>
-        /// Deletes data by Id
-        /// Parameter Id can be an Id of an application subtable row, or an application maintable Id
-        /// Parameter dbname can be an application  subtable name or main tablename
-        /// If the dbname represents a main application table, all application data (maintable and subtables) is deleted.
-        /// If the dbname represents an application subtable, only the subtable row that matches the id parameter is deleted.
-        /// If the application uses versioning, all versions are deleted.
-        /// </summary>
-        /// <returns>An OperationResult including Id and Version for the deleted application</returns>
-        OperationResult DeleteById(int applicationid, int id, string dbname);
+### OperationResult DeleteById(ClientStateInfo state);
+Deletes all application data (maintable and subtables) by id. If the application uses versioning, all versions are deleted.
 
+***
+
+### OperationResult DeleteById(int applicationid, int id, string dbname);
+- Deletes data by Id
+- Parameter Id can be an Id of an application subtable row, or an application maintable Id
+- Parameter dbname can be an application  subtable name or main tablename
+- If the dbname represents a main application table, all application data (maintable and subtables) is deleted.
+- If the dbname represents an application subtable, only the subtable row that matches the id parameter is deleted.
+- If the application uses versioning, all versions are deleted.
+
+***
+
+### OperationResult GetLatestVersionById(ClientStateInfo state);
+Get the latest version data for and application based on Id.
+
+#### Example of usage
+
+          var state = new ClientStateInfo() { Id = 1782, ApplicationId = 10 };
+          var data = DataRepository.GetLatestVersionById(state);
+          return new JsonResult(data);
+
+#### Example of result
+`{"Customer: {"Id":1782,"Version":1,"OwnerId":0,"ApplicationId":10,"CreatedBy":"SYSTEM","ChangedBy":"SYSTEM","OwnedBy":"SYSTEM","CustomerId":"CUST1900","CustomerName":"John Philips","Address":"Farmersroad 15","Email":"john@intenty.se","Phone":"\u002B4577777777","Country":"Denmark","ZipCode":"777 88"}}}`
+
+
+
+
+***
 
         /// <summary>
         /// Get the latest version data for and application based on Id
