@@ -4,8 +4,33 @@ The Intwenty.DataService is one of the core somponents of Intwenty. It handles a
 
 The Intwenty.DataService implements IIntwentyDataService and you use it by injecting it into the class / controller where you need it.
 
+## Example
+      public class MyIntwentyController : Controller
+      {
+ 
+             private readonly IIntwentyModelService _modelservice;
+             private readonly IIntwentyDataService _dataservice;
+             private readonly IntwentySettings _settings;
+
+             public MyIntwentyController(IIntwentyModelService modelservice, 
+                                         IIntwentyDataService dataservice, 
+                                         IOptions<IntwentySettings> settings)
+             {
+                 _modelservice = modelservice;
+                 _dataservice = dataservice;
+                 _settings = settings.Value;
+             }
 
 
+
+## Methods
+### OperationResult CreateNew(ClientStateInfo state);
+Creates JSON for a new application, if default values is defined they are set.
+#### Example of returned JSON
+`{ ApplicationName:{AplicationId:10, SomeField: DefaultValue}, ApplicationSubTable1:[], ApplicationSubTable2:[] }`
+
+
+***
 
 public interface IIntwentyDataService
     {
