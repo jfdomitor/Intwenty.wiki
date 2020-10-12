@@ -177,32 +177,7 @@ Log a message to the sysdata_EventLog table.
 
 ***
 
-### IIntwentyDbORM GetDbObjectMapper();
-Get an object mapper that performs ORM operations regardless of the database you're using.
-
-#### Example of usage
-
-     [DbTablePrimaryKey("Id")]
-     [DbTableName("myTableName")]
-     public class CustomObject{
-
-           [BsonId]
-           [AutoIncrement]
-           public int Id { get; set; }
-
-            public string MyProperty { get; set; }
-
-      }
-
-      IIntwentyDbORM dbstore = _dataservice.GetDbObjectMapper();
-
-      dbstore.CreateTable<CustomObject>();
- 
-      var t = new CustomObject() { MyProperty = "TEST" };
-
-      dbstore.Insert(t); 
-
-
-        
+### IDataClient GetDataClient();
+Get an instance of the underlying database connection.
 
     
