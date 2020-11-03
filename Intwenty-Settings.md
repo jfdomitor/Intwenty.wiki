@@ -13,22 +13,23 @@ Intwenty uses the appsetting.json file to enable / disable functions
     }
   },
   "IntwentySettings": {
-    "AllowedAccounts": "All", //Are we going to accept external logins (facebook, google) or just local account creation
-    "SiteTitle": "Intwenty Demo", //The name of the site
-    "AuthenticatorTitle": "Intwenty Demo", //The name to use in twofactor authenitcation apps
-    "DefaultConnection": "Data Source=wwwroot/sqlite/IntwentyDb.db", //Database connectionstring
-    "DefaultConnectionDBMS": "SQLite", //Database = MSSqlServer | MySql | MariaDB | PostgreSQL | SQLite
-    "ReCreateDatabaseOnStartup": true, //For developing (create tables if they not exist)
-    "SeedDatabaseOnStartUp": true, //For developing (control seeding static data on startup)
-    "UseDemoSettings": true, //Create demo accounts
+    "AllowedAccounts": "All",
+    "SiteTitle": "Intwenty Demo",
+    "AuthenticatorTitle": "Intwenty Demo",
+    "DefaultConnection": "Data Source=wwwroot/sqlite/IntwentyDb.db",
+    "DefaultConnectionDBMS": "SQLite", // MSSqlServer, MySql, MariaDB, PostgreSQL, SQLite
+    "ReCreateDatabaseOnStartup": true,
+    "SeedModelOnStartUp": true,
+    "UseDemoSettings": true,
     "DemoAdminUser": "admin@intwenty.dev",
-    "DemoAdminPassword": "password",
+    "DemoAdminPassword": "thriller",
     "DemoUser": "user@intwenty.dev",
-    "DemoUserPassword": "password",
-    "NewUserRoles": "", //Assign new users these comma separated roles
-    "EnableUserGroups": true, //Enable user groups
-    "LocalizationMethod": "UserLocalization", // SiteLocalization | UserLocalization
+    "DemoUserPassword": "thriller",
+    "NewUserRoles": "",
+    "EnableUserGroups": true,
+    "LocalizationMethod": "UserLocalization", // SiteLocalization, UserLocalization
     "DefaultCulture": "en-US", //en-US, sv-SE
+    "EnableExternalLogins": true,
     "EnableTwoFactorAuthentication": true,
     "ForceTwoFactorAuthentication": false,
     "EnableEMailVerification": true,
@@ -41,6 +42,7 @@ Intwenty uses the appsetting.json file to enable / disable functions
     "RedirectAllOutgoingMailTo": "",
     "SystemAdminEmail": "",
     "UserAdminEmail": "",
+    "UseIntwentyAPI": true,
     "SupportedLanguages": [
       {
 
@@ -63,6 +65,7 @@ MARIADB: "Server=db4free.net;Database=intwentydb;uid=intwenty_user;Password=your
 POSTGRES: "Server=127.0.0.1;Port=5432;Database=IntwentyDb;User Id=postgres;Password=xxxxxxx;"
 SQLITE: "Data Source=wwwroot/sqlite/IntwentyDb.db"
 */
+
 ```
 
 
