@@ -1,6 +1,6 @@
-# Program.cs
+# Add Seeders to Program.cs
 
-...
+```
 using System;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
@@ -72,4 +72,4 @@ namespace IntwentyDemo
     }
 }
 
-...
+```
