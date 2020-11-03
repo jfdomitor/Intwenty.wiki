@@ -1,2 +1,2 @@
 # Intwenty ModelService
-The internal service used to retrieve and save Intwenty Models
+An internal service used to retrieve and save Intwenty Models
