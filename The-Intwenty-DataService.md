@@ -94,18 +94,10 @@ Get the latest version data for and application based on Id.
 
 ***
 
-### OperationResult GetList(ListRetrivalArgs args);
+### OperationResult GetPagedList(ListFilter args);
 - Get a list of (latest version) application data that matches the filter specified in args. 
 - If there's a LISTVIEW defined for the application, the columns in the list view is returned otherwise all columns.
 - This function supports paging. It returns the number of records specified in args.BatchSize
-- Returns an OperationResult including a json array and the current paging rownum
-
-***
-
-### OperationResult GetListByOwnerUser(ListRetrivalArgs args);
-- Get a list of (latest version) application data, based on OwnedBy and that matches the filter specified in args. 
-- If there's a LISTVIEW defined for the application, the columns in the list view is returned otherwise all columns.
-- This function supports paging. It returns the number of records specified in BatchSize
 - Returns an OperationResult including a json array and the current paging rownum
 
 ***
@@ -117,7 +109,7 @@ Get the latest version data for and application based on Id.
 
 ***
 
-###  OperationResult GetList(int applicationid);
+###  OperationResult GetListByOwnerUser(int applicationid, string owneruserid);
 - Get a list of (latest version) application data based on OwnedBy. 
 - All columns from the application's main table is returned.
 - Returns an OperationResult including a json array
@@ -146,13 +138,13 @@ Get all value domains used by UI in the application specified by application id
 
 ***
 
-### OperationResult GetDataView(ListRetrivalArgs args);
+### OperationResult GetDataView(ListFilter args);
 Gets a list of data based on the DataView defined by args.DataViewMetaCode and that matches the filter specified in args.
 - Returns an OperationResult including a json array
 
 ***
 
-### OperationResult GetDataViewRecord(ListRetrivalArgs args);
+### OperationResult GetDataViewRecord(ListFilter args);
 Gets  the first record of data based on the DataView defined by args.DataViewMetaCode and that matches the filter specified in args.
 - Returns an OperationResult including a json array
 
