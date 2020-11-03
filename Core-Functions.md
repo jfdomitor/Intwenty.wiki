@@ -10,8 +10,17 @@
 
 # Controllers
 ## ApplicationController
-- API used by Intwenty Default UI
+- Get razor views for Intwenty applications
+
+## ApplicationAPIController
+- Retrieve and Save data. Used by Intwenty Applications
 
 ## ModelController
-- API used by Intwenty System Administration
+- Get razor views for Intwenty System Manangement
+
+## ModelAPIController
+- Retrieve and Save data. Used by Intwenty System Management
+
+## DynamicApplicationController
+- REST data endpoints for external consumers
 
