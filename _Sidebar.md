@@ -7,6 +7,6 @@
 7. [Q/A](QA)
 8. [Settings](Intwenty-Settings)
 9. [Application startup](Application-startup)
-10. [Application startup](Seed-Example_models)
-12. [The Intwenty DataService](The-Intwenty-DataService)
+10. [Seed Example Models](Seed-Example-Models)
+11. [The Intwenty DataService](The-Intwenty-DataService)
 12. [The Intwenty Modelervice](The-Intwenty-ModelService)
