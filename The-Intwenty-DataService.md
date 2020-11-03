@@ -96,9 +96,8 @@ Get the latest version data for and application based on Id.
 
 ### OperationResult GetPagedList(ListFilter args);
 - Get a list of (latest version) application data that matches the filter specified in args. 
-- If there's a LISTVIEW defined for the application, the columns in the list view is returned otherwise all columns.
 - This function supports paging. It returns the number of records specified in args.BatchSize
-- Returns an OperationResult including a json array and the current paging rownum
+- Returns an OperationResult including a json array and the current paging rownum and maxcount
 
 ***
 
