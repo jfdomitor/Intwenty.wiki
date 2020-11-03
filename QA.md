@@ -5,3 +5,6 @@ Yes you can. Intwenty can be used as a helper in any part of the application. If
 #### What about security in Intwenty ?
 Intwenty implements asp.net core Identity, so there's no requirement to use Entity Framework.
 
+#### What is the status of Intwenty ?
+Constantly changing.
+
