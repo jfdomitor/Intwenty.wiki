@@ -33,25 +33,31 @@ Note: DATATABLE is used for applications with sub tables, for example in the `Or
 ***
 ## UserInterfaceItem
 - Used to describe UI in applications
-- Example: Create a textbox in the Customer application
-`new UserInterfaceItem() { AppMetaCode = "CUSTOMER", MetaType = "TEXTBOX", MetaCode = "TB_CUSTID", DataMetaCode = "CUSTOMERID", Title = "Customer ID", ParentMetaCode = "CUSTPNL1", RowOrder = 1, ColumnOrder = 1  });`
+- Example: Create an emailbox in the Customer application
+`client.InsertEntity(new UserInterfaceItem() { AppMetaCode = "CUSTOMER", MetaType = "EMAILBOX", MetaCode = "TBCUSTMAIL", DataColumn1MetaCode = "CUSTOMEREMAIL", Title = "Email", TitleLocalizationKey = "CUSTOMEREMAIL", ParentMetaCode = "CUSTPNL2", RowOrder = 1, ColumnOrder = 2 });`
 
 **Valid MetaTypes**
 - PANEL
 - TEXTBOX
+- EMAILBOX
 - NUMBOX
 - TEXTAREA
 - COMBOBOX
 - DATEPICKER
 - CHECKBOX
 - LOOKUP
+- IMAGEBOX
+- IMAGE
+- LABEL
+- TEXTBLOCK
+- STATICHTML
 - EDITGRID_LOOKUP
 - EDITGRID_TEXTBOX
 - EDITGRID_CHECKBOX
 - EDITGRID_COMBOBOX
 - EDITGRID_DATEPICKER
 
-Note the attribute DataMetaCode which connects the UI component to a MetaDataItem
+Note the attribute DataColumn1MetaCode which connects the UI component to a DatabaseItem
 
 ***
 ## DataViewItem
