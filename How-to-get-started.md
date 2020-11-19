@@ -21,6 +21,5 @@ If you choose to use the Nuget package, you have to:
 
 2. Use [System Administration/Manage Applications] and try to create a new application.
 
-3. Don't forget to use [System Administration/Validate Meta Model] and [System Administration/Configure Database] after changes to the data model.
 
 
