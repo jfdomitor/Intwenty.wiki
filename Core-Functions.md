@@ -21,6 +21,6 @@
 ## ModelAPIController
 - Retrieve and Save data. Used by Intwenty System Management
 
-## DynamicApplicationController
+## CustomAPIController
 - REST data endpoints for external consumers
 
