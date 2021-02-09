@@ -30,8 +30,18 @@ The meta model is built up from a few classes used to describes different kind o
 
 Note: DATATABLE is used for applications with sub tables, for example in the `Order, Order Line pattern`, where the Order Line table should be defined as a sub table. There's no need to define the Order table as a DATATABLE since one main table is always created for every application.
 
+
+***
+## ViewItem
+
+***
+## FunctionItem
+
 ***
 ## UserInterfaceItem
+
+***
+## UserInterfaceStructureItem
 - Used to describe UI in applications
 - Example: Create an emailbox in the Customer application
 `client.InsertEntity(new UserInterfaceItem() { AppMetaCode = "CUSTOMER", MetaType = "EMAILBOX", MetaCode = "TBCUSTMAIL", DataColumn1MetaCode = "CUSTOMEREMAIL", Title = "Email", TitleLocalizationKey = "CUSTOMEREMAIL", ParentMetaCode = "CUSTPNL2", RowOrder = 1, ColumnOrder = 2 });`
@@ -51,11 +61,7 @@ Note: DATATABLE is used for applications with sub tables, for example in the `Or
 - LABEL
 - TEXTBLOCK
 - STATICHTML
-- EDITGRID_LOOKUP
-- EDITGRID_TEXTBOX
-- EDITGRID_CHECKBOX
-- EDITGRID_COMBOBOX
-- EDITGRID_DATEPICKER
+- MULTISELECT
 
 Note the attribute DataColumn1MetaCode which connects the UI component to a DatabaseItem
 
