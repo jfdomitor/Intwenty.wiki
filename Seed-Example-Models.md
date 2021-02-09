@@ -6,18 +6,19 @@ using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Intwenty.Seed;
 using Microsoft.Extensions.Hosting;
 using Intwenty;
 using Microsoft.Extensions.Configuration;
 using Intwenty.Interface;
+using IntwentyDemo.Seed;
+using System.Threading.Tasks;
 
 namespace IntwentyDemo
 {
     public class Program
     {
 
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var host = CreateHostBuilder(args).Build();
             
@@ -27,29 +28,40 @@ namespace IntwentyDemo
 
                 try
                 {
-                    var modelservice = services.GetRequiredService<IIntwentyModelService>();
+                    //Below can be activated/deactivated in the appsetting.json file
+                    //-SeedProductAndOrganizationOnStartUp
+                    //-UseDemoSettings
+                    //-SeedModelOnStartUp
+                    //-SeedLocalizationsOnStartUp
+                    //-ConfigureDatabaseOnStartUp
+                    //-SeedDataOnStartUp
 
-                    //Create intwenty db objects and identity db objects
-                    modelservice.CreateIntwentyDatabase();
+
+                    //Use intwenty to create the configured product and the organization
+                    await Intwenty.Seed.Product.SeedProductAndOrganization(services);
+                    //Use intwenty to create an admin user and more
+                    await Intwenty.Seed.Demo.SeedDemoUsersAndRoles(services);
+                    //Use intwenty to seed some common localization
+                    await Intwenty.Seed.DefaultLocalization.Seed(services);
 
 
-                    //Create intwenty db objects and identity db objects
-                    Identity.Seed(services);
-                    DefaultLocalization.Seed(services);
-                    DemoModel.Seed(services);
-                    DemoModel.ConfigureDataBase(services);
+                    DemoModel.SeedModel(services);
+                    DemoModel.SeedLocalizations(services);
+                    DemoModel.ConfigureDatabase(services);
+                    DemoModel.SeedData(services);
+
+                    //At last create product athorization items (based on systems and applications in the model)
+                    await Intwenty.Seed.Product.SeedProductAuthorizationItems(services);
 
 
                 }
                 catch (Exception ex)
                 {
                     throw ex;
-                    //var logger = services.GetRequiredService<ILogger<Program>>();
-                    //logger.LogError(ex, "An error occurred seeding the DB.");
                 }
             }
 
-            host.Run();
+            await host.RunAsync();
 
 
         }
@@ -62,8 +74,9 @@ namespace IntwentyDemo
               })
              .ConfigureWebHostDefaults(webBuilder =>
              {
-                 
+                 //To allow local folders, needed by sqlite, local documents and so on....
                  webBuilder.UseStaticWebAssets();
+
                  webBuilder.UseStartup<Startup>();
                 
              });
