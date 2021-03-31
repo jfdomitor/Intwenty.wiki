@@ -61,18 +61,8 @@ Note: DATATABLE is used for applications with sub tables, for example in the `Or
 - LABEL
 - TEXTBLOCK
 - STATICHTML
-- MULTISELECT
+- SEARCHBOX
 
 Note the attribute DataColumn1MetaCode which connects the UI component to a DatabaseItem
 
-***
-## DataViewItem
-- Used to describe dataviews used by applications.
-- Example: Create a dataview `new DataViewItem() { MetaType = "DATAVIEW", MetaCode = "CUSTOMERVIEW", ParentMetaCode = "ROOT", SQLQuery = "select CustomerId, CustomerName from Customer order by CustomerId asc", Title = "Customers" });`
-
-**Valid MetaTypes**
-- DATAVIEW
-- DATAVIEWKEYCOLUMN
-- DATAVIEWCOLUMN
-           
 
