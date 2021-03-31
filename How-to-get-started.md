@@ -5,7 +5,7 @@ There are three ways to start with Intwenty. 1. Using the Nuget package 2. Forki
 
 If you choose to use the Nuget package, you have to:
 - Include client dependencies
-- Set up navigation to the Intwenty administrative endpoints / views
+- Modify your _layout.cs to include intwenty meny partials
 - Configure your application startup <https://github.com/Domitor/Intwenty/wiki/Application-startup>
 
 
