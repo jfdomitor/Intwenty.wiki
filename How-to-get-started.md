@@ -1,7 +1,7 @@
 
 ## To get started
 
-There are three ways to start with Intwenty. 1. Using the Nuget package 2. Forking the github repository, or 3. Download the latest release from github. The easiest way is to download the latest release, and start working in Visual Studio 2019 or later. 
+There are three ways to start with Intwenty. 1. Using the Nuget package 2. Forking the github repository, or 3. Download the latest release from github. The easiest way is to download the latest release, and start working in Visual Studio 2022 or later. 
 
 If you choose to use the Nuget package, you have to:
 - Include client dependencies
